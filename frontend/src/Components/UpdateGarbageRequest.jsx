@@ -28,7 +28,7 @@ const UpdateGarbageRequest = () => {
 
             try {
                 const response = await axios.get(
-                    `http://localhost:8080/api/garbage-requests/get/${userId}`,
+                    `${import.meta.env.VITE_API_BASE_URL}/api/garbage-requests/get/${userId}`,
                     {
                         headers: {
                             'Authorization': `Bearer ${token}`,

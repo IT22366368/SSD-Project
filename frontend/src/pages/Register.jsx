@@ -20,7 +20,7 @@ const Register = () => {
         setSuccess('');
 
         try {
-            await axios.post('http://localhost:8080/user/register', {
+            await axios.post(`${import.meta.env.VITE_API_BASE_URL}/user/register`, {
                 firstname,
                 lastname,
                 email,

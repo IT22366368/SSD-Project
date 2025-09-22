@@ -46,7 +46,7 @@ const ViewGarbageRequests = () => {
 
             try {
                 const response = await axios.get(
-                    `http://localhost:8080/api/garbage-requests/get/${userId}`,
+                    `${import.meta.env.VITE_API_BASE_URL}/api/garbage-requests/get/${userId}`,
                     {
                         headers: {
                             'Authorization': `Bearer ${token}`,
@@ -115,7 +115,7 @@ const ViewGarbageRequests = () => {
 
         if (window.confirm('Are you sure you want to delete this request?')) {
             try {
-                await axios.delete(`http://localhost:8080/api/garbage-requests/${requestId}/${userId}`, {
+                await axios.delete(`${import.meta.env.VITE_API_BASE_URL}/api/garbage-requests/${requestId}/${userId}`, {
                     headers: {
                         'Authorization': `Bearer ${token}`,
                     },

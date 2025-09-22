@@ -20,7 +20,7 @@ const EmployeeLogin = () => {
         setError('');
 
         try {
-            const response = await axios.post('http://localhost:8080/api/employeelog/verify', null, {
+            const response = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/api/employeelog/verify`, null, {
                 params: { code },
                 headers: { Authorization: `Bearer ${token}` },
             });

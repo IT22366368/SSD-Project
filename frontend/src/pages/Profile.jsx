@@ -22,7 +22,7 @@ const Profile = () => {
     // Fetch profile data
     const fetchProfile = async () => {
         try {
-            const response = await axios.get('http://localhost:8080/profile', {
+            const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/profile`, {
                 headers: {
                     Authorization: `Bearer ${token}`,
                 },
@@ -45,7 +45,7 @@ const Profile = () => {
     const handleUpdate = async () => {
         if (validateInputs()) {
             try {
-                const response = await axios.put('http://localhost:8080/profile', updatedData, {
+                const response = await axios.put(`${import.meta.env.VITE_API_BASE_URL}/profile`, updatedData, {
                     headers: {
                         Authorization: `Bearer ${token}`,
                     },
@@ -79,7 +79,7 @@ const Profile = () => {
     const handleDelete = async () => {
         if (window.confirm('Are you sure you want to delete your profile?')) {
             try {
-                await axios.delete('http://localhost:8080/profile', {
+                await axios.delete(`${import.meta.env.VITE_API_BASE_URL}/profile`, {
                     headers: {
                         Authorization: `Bearer ${token}`,
                     },

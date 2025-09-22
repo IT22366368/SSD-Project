@@ -48,7 +48,7 @@ const RequestTracking = () => {
     useEffect(() => {
         const fetchEmployeeLocation = async () => {
             try {
-                const response = await axios.get('http://localhost:8080/user/by-role', {
+                const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/user/by-role`, {
                     params: { role: 'EMPLOYEE' },
                     headers: { Authorization: `Bearer ${token}` },
                 });

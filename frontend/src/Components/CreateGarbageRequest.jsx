@@ -86,7 +86,7 @@ const CreateGarbageRequest = () => {
 
         try {
             await axios.post(
-                `http://localhost:8080/api/garbage-requests/${userId}`,
+                `${import.meta.env.VITE_API_BASE_URL}/api/garbage-requests/${userId}`,
                 requestData,
                 {
                     headers: {

@@ -34,7 +34,7 @@ const Dashboard = () => {
             }
 
             try {
-                const response = await axios.get(`http://localhost:8080/user/waste/getWasteData/${userId}`, {
+                const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/user/waste/getWasteData/${userId}`, {
                     headers: { Authorization: `Bearer ${token}` },
                 });
                 if (response.data) {
@@ -103,7 +103,7 @@ const Dashboard = () => {
         };
 
         try {
-            await axios.post('http://localhost:8080/user/waste/save', wasteData, {
+            await axios.post(`${import.meta.env.VITE_API_BASE_URL}/user/waste/save`, wasteData, {
                 headers: { Authorization: `Bearer ${token}` },
             });
             setIsLoading(false);
@@ -140,7 +140,7 @@ const Dashboard = () => {
         };
 
         try {
-            await axios.put(`http://localhost:8080/user/waste/update/${userId}`, wasteData, {
+            await axios.put(`${import.meta.env.VITE_API_BASE_URL}/user/waste/update/${userId}`, wasteData, {
                 headers: { Authorization: `Bearer ${token}` },
             });
             setIsLoading(false);

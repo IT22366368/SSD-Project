@@ -14,7 +14,7 @@ const RequestsPage = () => {
             setLoading(true);
             try {
                 const response = await axios.get(
-                    'http://localhost:8080/api/requests/pending',
+                    `${import.meta.env.VITE_API_BASE_URL}/api/requests/pending`,
                     {
                         headers: {
                             'Authorization': `Bearer ${token}`,
